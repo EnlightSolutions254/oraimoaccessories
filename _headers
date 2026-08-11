@@ -29,6 +29,13 @@
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
+# Bare root ("/") is rewritten to shop.html by _redirects, but this path
+# doesn't end in .html so the rule above doesn't match it — without this,
+# "/" can be cached separately (and longer) than /shop.html itself, which
+# is why crawlers/checkers can see a stale copy at "/" after a deploy.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
 /manifest.json
   Cache-Control: public, max-age=86400
 
