@@ -109,8 +109,8 @@ const ORAIMO_DATA = {
       "categoryName": "Power Banks",
       "icon": "powerbank",
       "gradient": "g-lime",
-      "price": 1800,
-      "oldPrice": 2200,
+      "price": 2000,
+      "oldPrice": 2600,
       "description": "Oraimo Type-C fast charging powerbank, 20,000mAh capacity built for long trips and full work days.",
       "features": [
         "Oraimo Type-C fast charging powerbank",
