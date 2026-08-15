@@ -184,6 +184,24 @@ function productPhotoPath(p){
   return "images/products/" + p.category + "/" + p.slug + ".webp";
 }
 
+/* ---------------- Responsive product photo srcset ----------------
+   Product grid cards never display wider than ~300px, but the source
+   .webp files are full-resolution — so every visitor downloads a much
+   bigger image than the card ever shows (the SEO checkup's "Responsive
+   Image" / oversized-image flags). Requesting scripts/resize-product-images.py
+   generates -480w and -800w variants next to each original; this
+   function points the <img>'s srcset at them so the browser picks the
+   smallest one that still looks sharp for the card's actual size,
+   falling back to the full-size original for browsers/screens that
+   need it. Safe to call even before the resized files exist — the img
+   tag's plain "src" (the original) still renders normally; the
+   srcset/sizes hints simply have nothing smaller to pick until then. */
+function productPhotoSrcset(p){
+  const base = "images/products/" + p.category + "/" + p.slug;
+  return base + "-480w.webp 480w, " + base + "-800w.webp 800w, " + base + ".webp 1200w";
+}
+const PRODUCT_PHOTO_SIZES = "(min-width:1024px) 288px, (min-width:640px) 30vw, 46vw";
+
 /* ---------------- Product card markup ---------------- */
 function productCard(p){
   const badgeHtml = p.badge==="new" ? `<span class="badge new">New</span>` : (p.badge==="popular" ? `<span class="badge popular">Bestseller</span>` : "");
@@ -194,7 +212,7 @@ function productCard(p){
       ${badgeHtml}
       <button class="wishlist-btn ${wished}" data-wish="${p.id}" aria-label="Toggle wishlist">${icon("heart")}</button>
       ${icon(p.icon)}
-      <img class="product-photo" src="${productPhotoPath(p)}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.remove()">
+      <img class="product-photo" src="${productPhotoPath(p)}" srcset="${productPhotoSrcset(p)}" sizes="${PRODUCT_PHOTO_SIZES}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.remove()">
       <a href="product.html?slug=${p.slug}" class="quick-view-btn">Quick view</a>
     </div>
     <div class="product-info">
@@ -208,6 +226,7 @@ function productCard(p){
       <span class="stock-badge">${p.stock>0 ? "In stock" : "Out of stock"}</span>
       <div class="product-actions">
         <button class="add-btn" data-add="${p.id}">${icon("bag")} Add to Cart</button>
+
         <button class="buy-btn" data-buy="${p.id}">Buy Now</button>
       </div>
     </div>

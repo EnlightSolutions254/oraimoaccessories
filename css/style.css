@@ -368,6 +368,16 @@ section{padding:72px 0;}
 @media (min-width:640px){.product-grid{grid-template-columns:repeat(3,1fr);gap:22px;}}
 @media (min-width:1024px){.product-grid{grid-template-columns:repeat(4,1fr);}}
 
+/* ---------------- Skeleton placeholders (CLS fix) ----------------
+   shop.html ships 12 of these inside #shop-grid so the layout already
+   has its real height before app.js's DOMContentLoaded handler swaps
+   them for real product cards. Same .product-card/.product-media/
+   .product-info classes as real cards, so sizing matches exactly at
+   every breakpoint without hardcoded heights. */
+.skeleton-card{pointer-events:none;}
+.skeleton-line{background:var(--line);border-radius:6px;animation:skeleton-pulse 1.4s ease-in-out infinite;}
+@keyframes skeleton-pulse{0%,100%{opacity:1;}50%{opacity:.5;}}
+
 .product-card{
   position:relative;background:var(--white);border-radius:var(--radius-md);
   border:1px solid var(--line);overflow:hidden;
