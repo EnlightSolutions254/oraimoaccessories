@@ -1,6 +1,14 @@
 # Cloudflare Pages custom headers.
 # Docs: https://developers.cloudflare.com/pages/configuration/headers/
 #
+# Security: force browsers to only ever connect over HTTPS for this domain
+# (and its subdomains) for the next year, even if someone types/links an
+# http:// URL — closes the "not using Strict-Transport-Security" flag from
+# the SEO checkup and protects against downgrade/man-in-the-middle attacks.
+# Applies to every path, so it's declared once at the top with "/*".
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
 # Static assets (images, fonts, css, js): always revalidate with the server
 # before using a cached copy. This is a fast "is this still current?" check
 # (usually a 304 response, not a full re-download) — it means edits you push
