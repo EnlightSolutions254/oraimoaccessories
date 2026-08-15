@@ -719,7 +719,7 @@ section{padding:72px 0;}
 .filter-panel{display:none;}
 @media (min-width:900px){.filter-panel{display:block;position:sticky;top:calc(var(--header-h) + 20px);align-self:start;}}
 .filter-group{margin-bottom:26px;}
-.filter-group h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--stone);margin-bottom:12px;}
+.filter-group h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--stone);margin-bottom:12px;}
 .filter-option{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:.88rem;cursor:pointer;}
 .filter-option input{accent-color:var(--green-deep);}
 .price-range{display:flex;align-items:center;gap:8px;}
