@@ -388,7 +388,16 @@ section{padding:72px 0;}
    height comes from that class's real font-size/line-height/min-height/
    padding rules at every breakpoint — never a hand-picked pixel value
    that can drift out of sync with the real card. .skeleton-line only
-   contributes the background/animation on top. */
+   contributes the background/animation on top.
+
+   .product-name specifically must stay <a><h3 class="product-name">
+   — see productCard() in app.js, which wraps the real one the same
+   way. h3 picks up `margin:0 0 .5em` from the global h1-h4 rule below
+   (product-name's own class never overrides margin), so a plain <div>
+   here is ~7px short every time: small enough to sit right at
+   Lighthouse's CLS threshold rather than fail every run, which is why
+   it showed up as an intermittent flip between passing/failing runs
+   instead of a consistent failure. */
 .skeleton-card{pointer-events:none;}
 .skeleton-line{background:var(--line);border-radius:6px;animation:skeleton-pulse 1.4s ease-in-out infinite;}
 /* .add-btn/.buy-btn set their own background later in this file at equal
