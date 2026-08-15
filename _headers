@@ -34,14 +34,42 @@
 
 # HTML pages: always revalidate so content edits go live immediately,
 # but allow the browser to reuse a cached copy while it checks.
+# Pages are now served at clean/extensionless URLs (Cloudflare Pages auto-
+# redirects the .html versions to these), so this rule covers the real
+# request paths visitors and crawlers actually hit. The /*.html pattern is
+# kept too, purely to revalidate the redirect response itself for anyone
+# still hitting an old .html link/bookmark before it 308s.
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
-# Bare root ("/") is rewritten to shop.html by _redirects, but this path
-# doesn't end in .html so the rule above doesn't match it — without this,
-# "/" can be cached separately (and longer) than /shop.html itself, which
-# is why crawlers/checkers can see a stale copy at "/" after a deploy.
 /
+  Cache-Control: public, max-age=0, must-revalidate
+
+/home
+  Cache-Control: public, max-age=0, must-revalidate
+
+/shop
+  Cache-Control: public, max-age=0, must-revalidate
+
+/about
+  Cache-Control: public, max-age=0, must-revalidate
+
+/contact
+  Cache-Control: public, max-age=0, must-revalidate
+
+/faq
+  Cache-Control: public, max-age=0, must-revalidate
+
+/privacy
+  Cache-Control: public, max-age=0, must-revalidate
+
+/terms
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product
+  Cache-Control: public, max-age=0, must-revalidate
+
+/404
   Cache-Control: public, max-age=0, must-revalidate
 
 /manifest.json

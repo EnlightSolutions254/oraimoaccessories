@@ -12,3 +12,8 @@
 # oraimoshopmfangano.co.ke (no "/shop.html" visible). Status 200 = rewrite,
 # not a redirect, so the URL in the browser never changes.
 /    /shop.html    200
+
+# index.html was a duplicate of home.html with no in-site links pointing to it;
+# retired in favor of a single home.html. This preserves any old bookmarks/
+# external links instead of letting them 404.
+/index.html    /home    301
