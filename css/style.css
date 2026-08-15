@@ -371,11 +371,20 @@ section{padding:72px 0;}
 /* ---------------- Skeleton placeholders (CLS fix) ----------------
    shop.html ships 12 of these inside #shop-grid so the layout already
    has its real height before app.js's DOMContentLoaded handler swaps
-   them for real product cards. Same .product-card/.product-media/
-   .product-info classes as real cards, so sizing matches exactly at
-   every breakpoint without hardcoded heights. */
+   them for real product cards. Each row reuses the real element's own
+   class (.product-cat/.product-name/.product-rating/.price/
+   .stock-badge/.add-btn/.buy-btn) with invisible "&nbsp;" content, so
+   height comes from that class's real font-size/line-height/min-height/
+   padding rules at every breakpoint — never a hand-picked pixel value
+   that can drift out of sync with the real card. .skeleton-line only
+   contributes the background/animation on top. */
 .skeleton-card{pointer-events:none;}
 .skeleton-line{background:var(--line);border-radius:6px;animation:skeleton-pulse 1.4s ease-in-out infinite;}
+/* .add-btn/.buy-btn set their own background later in this file at equal
+   specificity, which would win by source order and hide the pulse. Bump
+   specificity here instead of !important so real button colors still take
+   over cleanly once JS swaps the skeleton out. */
+.product-actions .skeleton-line{background:var(--line);}
 @keyframes skeleton-pulse{0%,100%{opacity:1;}50%{opacity:.5;}}
 
 .product-card{
