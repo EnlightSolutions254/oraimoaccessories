@@ -440,7 +440,20 @@ section{padding:72px 0;}
 .product-card:hover .quick-view-btn{opacity:1;transform:translate(-50%,0);}
 .product-info{padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1;}
 .product-cat{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--stone-light);}
-.product-name{font-size:.9rem;font-weight:600;line-height:1.3;min-height:2.3em;}
+/* min-height reserves 2 lines for the skeleton (see CLS-fix comment
+   above), but that alone doesn't guarantee real cards STAY at 2 lines —
+   some real product names (e.g. "Oraimo PowerNova QF1 27000mAh 22.5W
+   Power Bank") are long enough to wrap to 3 on a narrow card. Since
+   CSS Grid stretches every card in a row to match its tallest sibling,
+   one long-named product landing in a visible row was enough to push
+   that whole row (and everything below it) taller than the skeleton
+   reserved — a real, data-dependent shift that only showed up when
+   such a product happened to sort into a visible slot, hence the
+   flip-flopping between clean and failing runs. line-clamp caps it at
+   exactly 2 lines with an ellipsis, so min-height's reservation is now
+   also a ceiling, not just a floor. */
+.product-name{font-size:.9rem;font-weight:600;line-height:1.3;min-height:2.3em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .product-rating{display:flex;align-items:center;gap:4px;font-size:.74rem;color:var(--stone);}
 .product-rating svg{width:12px;height:12px;fill:var(--amber);stroke:none;}
 .product-price-row{display:flex;align-items:center;gap:8px;margin-top:4px;}
