@@ -5,41 +5,52 @@
    (search "Inter" and "Space Grotesk", Latin subset only) and
    place them in /fonts using the filenames below — see the
    README-fonts.md next to this file for the exact steps.
+
+   font-display:optional (not swap): with swap, the browser paints
+   text in a fallback font first and reflows once Inter/Space Grotesk
+   arrives — a real layout shift whenever the font finishes loading
+   after first paint, which is exactly why PageSpeed's CLS result was
+   flipping between runs (network-timing dependent) rather than being
+   consistently broken. optional uses the real font only if it's
+   already cached/arrives inside the browser's short paint budget,
+   otherwise sticks with the fallback for that whole page view — no
+   later swap, no shift. The font still gets fetched and cached for
+   next visit.
    ========================================================= */
 
 @font-face{
   font-family:'Inter';
   font-style:normal;
   font-weight:400;
-  font-display:swap;
+  font-display:optional;
   src:url('../fonts/inter-400.woff2') format('woff2');
 }
 @font-face{
   font-family:'Inter';
   font-style:normal;
   font-weight:500;
-  font-display:swap;
+  font-display:optional;
   src:url('../fonts/inter-500.woff2') format('woff2');
 }
 @font-face{
   font-family:'Inter';
   font-style:normal;
   font-weight:600;
-  font-display:swap;
+  font-display:optional;
   src:url('../fonts/inter-600.woff2') format('woff2');
 }
 @font-face{
   font-family:'Inter';
   font-style:normal;
   font-weight:700;
-  font-display:swap;
+  font-display:optional;
   src:url('../fonts/inter-700.woff2') format('woff2');
 }
 @font-face{
   font-family:'Inter';
   font-style:normal;
   font-weight:800;
-  font-display:swap;
+  font-display:optional;
   src:url('../fonts/inter-800.woff2') format('woff2');
 }
 
@@ -47,21 +58,21 @@
   font-family:'Space Grotesk';
   font-style:normal;
   font-weight:500;
-  font-display:swap;
+  font-display:optional;
   src:url('../fonts/space-grotesk-500.woff2') format('woff2');
 }
 @font-face{
   font-family:'Space Grotesk';
   font-style:normal;
   font-weight:600;
-  font-display:swap;
+  font-display:optional;
   src:url('../fonts/space-grotesk-600.woff2') format('woff2');
 }
 @font-face{
   font-family:'Space Grotesk';
   font-style:normal;
   font-weight:700;
-  font-display:swap;
+  font-display:optional;
   src:url('../fonts/space-grotesk-700.woff2') format('woff2');
 }
 
