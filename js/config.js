@@ -24,7 +24,7 @@ const ORAIMO_CONFIG = {
   description: "We sell genuine Oraimo chargers, power banks, earbuds, headphones, smartwatches, home appliances, grooming products, speakers and accessories.",
 
   // Domain WITHOUT trailing slash
-  domain: "https://oraimoaccessories.co.ke",
+  domain: "https://oraimoshopmfangano.co.ke",
 
   // Digits only, international format, no + or spaces (used for wa.me and tel: links)
   whatsappNumber: "254712587876",
