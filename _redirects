@@ -1,11 +1,11 @@
 # Cloudflare Pages redirects/rewrites
-
-# Force www -> non-www (canonical host is the bare domain, matching every
-# canonical/og:url tag across the site). 301 = permanent redirect, so
-# search engines consolidate ranking signals onto the non-www version and
-# the browser address bar updates to match. Must come before the "/" rewrite
-# below so it applies to every path, not just the homepage.
-https://www.oraimoshopmfangano.co.ke/*  https://oraimoshopmfangano.co.ke/:splat  301!
+#
+# NOTE: www -> non-www redirection is handled via Cloudflare Bulk Redirects
+# at the zone level (Rules > Bulk Redirects in the dashboard), NOT here.
+# _redirects is scoped to this single Pages deployment and does not reliably
+# redirect between two different custom domains attached to the same
+# project — Cloudflare serves both hosts directly before this file is
+# evaluated. See: https://developers.cloudflare.com/pages/how-to/www-redirect/
 
 # Serve the shop catalog (shop.html) at the plain domain root, so visitors
 # land straight in the product grid, but the address bar still shows just
