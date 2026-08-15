@@ -207,7 +207,12 @@
 </section>
 
 <section class="container" style="padding-top:0;">
-  <div class="mobile-filter-bar" id="mobile-filter-bar"></div>
+  <!-- Placeholder pill reserves this bar's real height (via the actual
+       .filter-pill class, not a guessed px value) until app.js's
+       renderMobileBar() replaces innerHTML with the real category pills.
+       Hidden above 900px via .mobile-filter-bar{display:none}, same as
+       the real bar, so it never affects desktop. -->
+  <div class="mobile-filter-bar" id="mobile-filter-bar"><button class="filter-pill" style="visibility:hidden;" aria-hidden="true" tabindex="-1">All</button></div>
 
   <div class="shop-layout">
     <aside class="filter-panel">
