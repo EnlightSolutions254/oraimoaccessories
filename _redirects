@@ -17,3 +17,84 @@
 # retired in favor of a single home.html. This preserves any old bookmarks/
 # external links instead of letting them 404.
 /index.html    /home    301
+
+# --- Added: old /product?slug=X links -> new pre-rendered pages ---
+# One explicit line per product. Needed because Google Merchant Center's
+# 77 approved products still link to the old ?slug= URLs, and Cloudflare
+# Pages _redirects can't reliably capture values out of query strings
+# dynamically, so every product is listed individually instead.
+
+
+/product?slug=oraimo-powerbank-traveller-15-15w  /product-oraimo-powerbank-traveller-15-15w  301
+/product?slug=oraimo-powerbank-10-000mah  /product-oraimo-powerbank-10-000mah  301
+/product?slug=powerbank-10-000mah-22-5w  /product-powerbank-10-000mah-22-5w  301
+/product?slug=powerbank-10-000mah-12w-multi-cable  /product-powerbank-10-000mah-12w-multi-cable  301
+/product?slug=powerbank-20-000mah-with-built-in-cables  /product-powerbank-20-000mah-with-built-in-cables  301
+/product?slug=powerbank-20-000mah-with-display  /product-powerbank-20-000mah-with-display  301
+/product?slug=magnetic-wireless-charge-10-000mah  /product-magnetic-wireless-charge-10-000mah  301
+/product?slug=oraimo-power-nova-q31-powerbank  /product-oraimo-power-nova-q31-powerbank  301
+/product?slug=oraimo-powernova-qf1-27000mah  /product-oraimo-powernova-qf1-27000mah  301
+/product?slug=oraimo-power-nova-q31-30000mah  /product-oraimo-power-nova-q31-30000mah  301
+/product?slug=watch-5-lite  /product-watch-5-lite  301
+/product?slug=watch-6-lite  /product-watch-6-lite  301
+/product?slug=nova-2n  /product-nova-2n  301
+/product?slug=watch-5  /product-watch-5  301
+/product?slug=nova-2r-lite  /product-nova-2r-lite  301
+/product?slug=watch-muse  /product-watch-muse  301
+/product?slug=watch-nova-2r  /product-watch-nova-2r  301
+/product?slug=watch-nova-2  /product-watch-nova-2  301
+/product?slug=watch-pro-x  /product-watch-pro-x  301
+/product?slug=airbuds-4  /product-airbuds-4  301
+/product?slug=freepods-neo  /product-freepods-neo  301
+/product?slug=spacebuds-neo  /product-spacebuds-neo  301
+/product?slug=spacebuds-lite  /product-spacebuds-lite  301
+/product?slug=spacebuds-air  /product-spacebuds-air  301
+/product?slug=spacebuds-z  /product-spacebuds-z  301
+/product?slug=spacebuds-hybrid  /product-spacebuds-hybrid  301
+/product?slug=spacebuds-2  /product-spacebuds-2  301
+/product?slug=freepods-pro  /product-freepods-pro  301
+/product?slug=open-snap-n  /product-open-snap-n  301
+/product?slug=open-snap  /product-open-snap  301
+/product?slug=open-circlet-2  /product-open-circlet-2  301
+/product?slug=open-ear-true-wireless-earbuds  /product-open-ear-true-wireless-earbuds  301
+/product?slug=boompop-2s  /product-boompop-2s  301
+/product?slug=boompop-lite  /product-boompop-lite  301
+/product?slug=boompop-pro  /product-boompop-pro  301
+/product?slug=necklace-lite  /product-necklace-lite  301
+/product?slug=necklace-5  /product-necklace-5  301
+/product?slug=superior-deep-bass  /product-superior-deep-bass  301
+/product?slug=c-to-c-60w-cable  /product-c-to-c-60w-cable  301
+/product?slug=cannon-3  /product-cannon-3  301
+/product?slug=robust-line-lightning-cable  /product-robust-line-lightning-cable  301
+/product?slug=duraline-3  /product-duraline-3  301
+/product?slug=digital-type-c-plug-conch-2c  /product-digital-type-c-plug-conch-2c  301
+/product?slug=halo-2s  /product-halo-2s  301
+/product?slug=halo-airy  /product-halo-airy  301
+/product?slug=powermate-101-10w  /product-powermate-101-10w  301
+/product?slug=dual-usb-2-4a-charger  /product-dual-usb-2-4a-charger  301
+/product?slug=powercube-201-20w  /product-powercube-201-20w  301
+/product?slug=oraimo-powercube-20w-for-iphone  /product-oraimo-powercube-20w-for-iphone  301
+/product?slug=powergan-351-35w  /product-powergan-351-35w  301
+/product?slug=powergan-451-45w  /product-powergan-451-45w  301
+/product?slug=laptop-phone-charger-powerjet-130  /product-laptop-phone-charger-powerjet-130  301
+/product?slug=15-5w-ultra-fast-car-charger  /product-15-5w-ultra-fast-car-charger  301
+/product?slug=powerflow-l1  /product-powerflow-l1  301
+/product?slug=c-to-c-data-cable-60w  /product-c-to-c-data-cable-60w  301
+/product?slug=3-in-1-quick-charge-cable  /product-3-in-1-quick-charge-cable  301
+/product?slug=digiline  /product-digiline  301
+/product?slug=braidline-100w  /product-braidline-100w  301
+/product?slug=spacebox-active  /product-spacebox-active  301
+/product?slug=boom-speaker  /product-boom-speaker  301
+/product?slug=oraimo-open-mifi  /product-oraimo-open-mifi  301
+/product?slug=smart-trimmer-home  /product-smart-trimmer-home  301
+/product?slug=goshave  /product-goshave  301
+/product?slug=magnisonic-electric-toothbrush  /product-magnisonic-electric-toothbrush  301
+/product?slug=smarttrimmer-2  /product-smarttrimmer-2  301
+/product?slug=smartclipper-2c  /product-smartclipper-2c  301
+/product?slug=smartclipper-2  /product-smartclipper-2  301
+/product?slug=smartclipper-2-gold  /product-smartclipper-2-gold  301
+/product?slug=thermogo-cups  /product-thermogo-cups  301
+/product?slug=lumigo  /product-lumigo  301
+/product?slug=smartsteamer  /product-smartsteamer  301
+/product?slug=smart-iron  /product-smart-iron  301
+/product?slug=cybervac  /product-cybervac  301

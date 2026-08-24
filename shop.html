@@ -486,13 +486,13 @@ document.addEventListener("DOMContentLoaded", function(){
       return {
         "@type":"ListItem",
         "position": i + 1,
-        "url": ORAIMO_CONFIG.domain + "/product?slug=" + p.slug,
+        "url": ORAIMO_CONFIG.domain + "/product-" + p.slug,
         "name": p.name,
         "item": {
           "@type":"Product",
           "name": p.name,
           "image": ORAIMO_CONFIG.domain + "/" + productPhotoPath(p),
-          "url": ORAIMO_CONFIG.domain + "/product?slug=" + p.slug,
+          "url": ORAIMO_CONFIG.domain + "/product-" + p.slug,
           "offers": {"@type":"Offer","priceCurrency":"KES","price": p.price, "availability": p.stock>0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"}
         }
       };

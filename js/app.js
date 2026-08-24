@@ -213,11 +213,11 @@ function productCard(p){
       <button class="wishlist-btn ${wished}" data-wish="${p.id}" aria-label="Toggle wishlist">${icon("heart")}</button>
       ${icon(p.icon)}
       <img class="product-photo" src="${productPhotoPath(p)}" srcset="${productPhotoSrcset(p)}" sizes="${PRODUCT_PHOTO_SIZES}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.remove()">
-      <a href="product?slug=${p.slug}" class="quick-view-btn">Quick view</a>
+      <a href="product-${p.slug}" class="quick-view-btn">Quick view</a>
     </div>
     <div class="product-info">
       <span class="product-cat">${p.categoryName}</span>
-      <a href="product?slug=${p.slug}"><h3 class="product-name">${p.name}</h3></a>
+      <a href="product-${p.slug}"><h3 class="product-name">${p.name}</h3></a>
       <div class="product-rating">${icon("star")} ${p.rating} <span style="color:var(--stone-light)">(${p.reviews})</span></div>
       <div class="product-price-row">
         <span class="price">${fmtKES(p.price)}</span>
@@ -300,7 +300,7 @@ function initHeader(){
     const matches = ORAIMO_DATA.products.filter(p=>p.name.toLowerCase().includes(term) || p.categoryName.toLowerCase().includes(term)).slice(0,8);
     if(matches.length===0){ searchResults.innerHTML = `<div class="search-hint">No products found for "${searchInput.value}"</div>`; return; }
     searchResults.innerHTML = matches.map(p=>`
-      <a href="product?slug=${p.slug}" class="search-result-item">
+      <a href="product-${p.slug}" class="search-result-item">
         <div class="tile ${p.gradient}" style="position:relative;overflow:hidden;width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
           <span style="width:20px;height:20px;display:block">${icon(p.icon)}</span>
           <img class="product-photo" src="${productPhotoPath(p)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">
