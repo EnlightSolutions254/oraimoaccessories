@@ -22,25 +22,44 @@ function zoneLabelFor(zoneId){
   return zoneById(zoneId).label;
 }
 function selectedZone(){
-  return document.querySelector('input[name="co-zone"]:checked')?.value || zoneList()[0].id;
+  return document.querySelector("#co-zone")?.value || zoneList()[0].id;
 }
-/* Builds the zone-options radio list in the cart drawer from
+/* Builds the delivery-area dropdown in the cart drawer from
    ORAIMO_CONFIG.delivery.zones, so the markup never has to be hand-edited
    when a zone is added, renamed, or re-priced. */
 function renderZoneOptions(){
   const container = document.querySelector(".zone-options");
   if(!container) return;
-  const zones = zoneList();
-  const checkedId = document.querySelector('input[name="co-zone"]:checked')?.value || zones[0].id;
-  container.innerHTML = zones.map(z => `
-    <label class="zone-option${z.id===checkedId ? " active" : ""}" data-zone-option="${z.id}">
-      <input type="radio" name="co-zone" value="${z.id}"${z.id===checkedId ? " checked" : ""}>
-      <span class="zone-option-main">
-        <span class="zone-option-title">${z.label}</span>
-        <span class="zone-option-sub">${z.sub}</span>
-      </span>
-      <span class="zone-option-fee${zoneFeeLabel(z)==="Free" ? " zone-option-fee-free" : ""}">${zoneFeeLabel(z)}</span>
-    </label>`).join("");
+  container.innerHTML = `
+    <select id="co-zone" aria-label="Delivery area">${zoneList().map(z => {
+      const fee = zoneFeeLabel(z);
+      return `<option value="${z.id}">${z.label}${fee ? " (" + fee + ")" : ""}</option>`;
+    }).join("")}</select>
+    <p class="zone-note"></p>`;
+  updateZoneNote();
+}
+function updateZoneNote(){
+  const note = document.querySelector(".zone-note");
+  if(note) note.textContent = zoneById(selectedZone()).sub;
+}
+/* Fields and panels added to the cart drawer here, so the drawer markup
+   repeated in every page doesn't have to be edited page by page. */
+function extendCartDrawer(){
+  const drawer = document.querySelector(".cart-drawer");
+  const zoneField = drawer?.querySelector(".zone-field");
+  if(!zoneField) return;
+  zoneField.insertAdjacentHTML("afterend", `
+    <div class="field">
+      <label for="co-address">Building, street or town</label>
+      <input type="text" id="co-address" autocomplete="street-address" maxlength="160" placeholder="e.g. Information House, 2nd floor">
+    </div>`);
+  drawer.querySelector(".cart-summary").insertAdjacentHTML("beforebegin", `
+    <div class="cart-sent-panel">
+      <h4>Finish your order in WhatsApp</h4>
+      <p>Your order only reaches us once you press Send in WhatsApp. We'll reply there to confirm it.</p>
+      <button type="button" class="btn btn-accent btn-block" id="order-sent-btn">I've sent it, clear my list</button>
+      <button type="button" class="btn btn-ghost btn-block" id="order-reopen-btn">Open WhatsApp again</button>
+    </div>`);
 }
 /* Text shown for a zone's fee. Normally "Free" when fee is 0, or "+ KES n"
    otherwise — but a zone can set feeLabel (e.g. "" ) to override that, for
@@ -140,7 +159,7 @@ function toast(msg){
 function fmtKESPlain(n){
   return "KES " + Math.round(Number(n));
 }
-function buildWhatsAppMessage({name, phone, zone, items}){
+function buildWhatsAppMessage({name, phone, zone, address, items}){
   let lines = [];
   lines.push(`Hello ${STORE_NAME}`);
   lines.push("I would like to place the following order.");
@@ -166,6 +185,7 @@ function buildWhatsAppMessage({name, phone, zone, items}){
   lines.push(`Name: ${name || "Not provided"}`);
   lines.push(`Phone: ${phone || "Not provided"}`);
   lines.push(`Zone: ${zoneLabel}`);
+  lines.push(`Address: ${address || "Not provided"}`);
   lines.push("");
   lines.push("Thank you.");
   return lines.join("\n");
@@ -401,13 +421,8 @@ function initCart(){
   document.querySelector("#cart-back-btn")?.addEventListener("click", ()=> setCartStep("review"));
 
   renderZoneOptions();
-  document.querySelector(".zone-options")?.addEventListener("change", (e)=>{
-    if(e.target.name !== "co-zone") return;
-    document.querySelectorAll(".zone-option").forEach(opt=>{
-      opt.classList.toggle("active", opt.querySelector('input[name="co-zone"]').checked);
-    });
-    renderCartDrawer();
-  });
+  extendCartDrawer();
+  document.querySelector("#co-zone")?.addEventListener("change", ()=>{ updateZoneNote(); renderCartDrawer(); });
 
   document.body.addEventListener("click", (e)=>{
     const addBtn = e.target.closest("[data-add]");
@@ -486,37 +501,41 @@ function initCart(){
       phoneInput?.focus();
       return;
     }
-    const zone = selectedZone();
-    const msg = buildWhatsAppMessage({name,phone,zone,items});
-    window.open(waLink(msg), "_blank");
-
-    Cart.clear();
-    const nameInput = document.querySelector("#co-name");
-    if(nameInput) nameInput.value = "";
-    if(phoneInput) phoneInput.value = "";
-    phoneInput?.classList.remove("invalid");
-    phoneError?.classList.remove("show");
-    const defaultZoneId = zoneList()[0].id;
-    const defaultRadio = document.querySelector(`input[name="co-zone"][value="${defaultZoneId}"]`);
-    if(defaultRadio){
-      defaultRadio.checked = true;
-      document.querySelectorAll(".zone-option").forEach(opt=>{
-        opt.classList.toggle("active", opt.dataset.zoneOption === defaultZoneId);
-      });
+    const address = document.querySelector("#co-address")?.value.trim();
+    if(!address){
+      toast("Please add your building, street or town");
+      document.querySelector("#co-address")?.focus();
+      return;
     }
-    toast("Order sent! Your order list has been cleared.");
+    openOrderInWhatsApp({name, phone, zone:selectedZone(), address, items});
+    // The order isn't placed until the customer presses Send in WhatsApp,
+    // so the list stays until they confirm that they did.
+    setCartStep("sent");
+  });
+
+  let lastOrderLink = "";
+  function openOrderInWhatsApp(order){
+    lastOrderLink = waLink(buildWhatsAppMessage(order));
+    window.open(lastOrderLink, "_blank");
+  }
+  document.querySelector("#order-reopen-btn")?.addEventListener("click", ()=>window.open(lastOrderLink, "_blank"));
+  document.querySelector("#order-sent-btn")?.addEventListener("click", ()=>{
+    Cart.clear();
+    closeCart();
+    toast("Thank you! We'll confirm your order on WhatsApp.");
   });
 
   document.addEventListener("cart:change", renderCartDrawer);
 }
 
-/* ---------------- Newsletter (no backend — friendly confirmation) ---------------- */
+/* ---------------- Deals sign-up -> WhatsApp ----------------
+   There is no backend to store addresses, so the sign-up opens a prefilled
+   WhatsApp message to the shop instead. */
 function initNewsletter(){
   document.querySelectorAll(".newsletter-form").forEach(form=>{
     form.addEventListener("submit", (e)=>{
       e.preventDefault();
-      toast("Thanks! You're subscribed to Oraimo Kenya deals.");
-      form.reset();
+      window.open(waLink(`Hello ${STORE_NAME}, please send me your deals and new arrivals on WhatsApp.`), "_blank");
     });
   });
 }
