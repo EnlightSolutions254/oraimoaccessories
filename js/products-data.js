@@ -3,96 +3,112 @@ const ORAIMO_DATA = {
   "categories": [
     {
       "key": "powerbanks",
+      "slug": "power-banks",
       "name": "Power Banks",
       "icon": "powerbank",
       "grad": "g-lime"
     },
     {
       "key": "smartwatches",
+      "slug": "smart-watches",
       "name": "Smart Watches",
       "icon": "watch",
       "grad": "g-mint"
     },
     {
       "key": "earbuds",
+      "slug": "earbuds",
       "name": "Earbuds",
       "icon": "earbud",
       "grad": "g-emerald"
     },
     {
       "key": "openear",
+      "slug": "open-ear-earbuds",
       "name": "Open Ear Earbuds",
       "icon": "openear",
       "grad": "g-teal"
     },
     {
       "key": "headphones",
+      "slug": "headphones",
       "name": "Headphones",
       "icon": "headphone",
       "grad": "g-forest"
     },
     {
       "key": "neckbands",
+      "slug": "neckbands",
       "name": "Neckbands",
       "icon": "neckband",
       "grad": "g-olive"
     },
     {
       "key": "earphones",
+      "slug": "earphones-and-cables",
       "name": "Earphones & Cables",
       "icon": "cable",
       "grad": "g-slate"
     },
     {
       "key": "chargers",
+      "slug": "chargers",
       "name": "Chargers",
       "icon": "charger",
       "grad": "g-amber"
     },
     {
       "key": "carchargers",
+      "slug": "car-chargers",
       "name": "Car Chargers",
       "icon": "carcharger",
       "grad": "g-amber"
     },
     {
       "key": "powerstations",
+      "slug": "power-stations",
       "name": "Power Stations",
       "icon": "powerstation",
       "grad": "g-lime"
     },
     {
       "key": "datacables",
+      "slug": "data-cables",
       "name": "Data Cables",
       "icon": "cable",
       "grad": "g-slate"
     },
     {
       "key": "speakers",
+      "slug": "bluetooth-speakers",
       "name": "Bluetooth Speakers",
       "icon": "speaker",
       "grad": "g-emerald"
     },
     {
       "key": "mifi",
+      "slug": "mifi",
       "name": "MiFi",
       "icon": "wifi",
       "grad": "g-teal"
     },
     {
       "key": "grooming",
+      "slug": "grooming",
       "name": "Grooming",
       "icon": "trimmer",
       "grad": "g-olive"
     },
     {
       "key": "lifestyle",
+      "slug": "lifestyle",
       "name": "Lifestyle",
       "icon": "thermos",
       "grad": "g-mint"
     },
     {
       "key": "homeappliances",
+      "slug": "home-appliances",
       "name": "Home Appliances",
       "icon": "vacuum",
       "grad": "g-forest"

@@ -45,7 +45,7 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/inter-500.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-700.woff2" crossorigin>
-<link rel="stylesheet" href="css/style.min.css?v=10">
+<link rel="stylesheet" href="css/style.min.css?v=11">
 
 <script type="application/ld+json">
 {
@@ -131,6 +131,7 @@
 <h1 class="sr-only">Shop all Oraimo products</h1>
 
 <section class="container" style="padding-top:calc(var(--header-h) + 20px);padding-bottom:4px;">
+  <!-- intro -->
   <h2 style="font-size:1.05rem;font-weight:600;margin:0 0 6px;">Genuine Oraimo Accessories in Nairobi</h2>
   <p style="font-size:.92rem;color:var(--text-muted,#8a9088);max-width:640px;margin:0;">
     Shop the full Oraimo shop Mfangano street catalog — power banks, earbuds, smart watches, chargers,
@@ -138,6 +139,7 @@
     Use the filters below to narrow by category or price, then order directly on WhatsApp for same-day
     delivery within Nairobi CBD.
   </p>
+  <!-- /intro -->
 </section>
 
 <section class="container quick-actions-bar" style="padding-top:8px;">
@@ -261,6 +263,28 @@
   </div>
 </section>
 
+<nav class="container category-links" aria-label="All categories">
+  <h2>Shop by category</h2>
+  <div>
+    <a href="oraimo-power-banks">Power Banks</a>
+    <a href="oraimo-smart-watches">Smart Watches</a>
+    <a href="oraimo-earbuds">Earbuds</a>
+    <a href="oraimo-open-ear-earbuds">Open Ear Earbuds</a>
+    <a href="oraimo-headphones">Headphones</a>
+    <a href="oraimo-neckbands">Neckbands</a>
+    <a href="oraimo-earphones-and-cables">Earphones &amp; Cables</a>
+    <a href="oraimo-chargers">Chargers</a>
+    <a href="oraimo-car-chargers">Car Chargers</a>
+    <a href="oraimo-power-stations">Power Stations</a>
+    <a href="oraimo-data-cables">Data Cables</a>
+    <a href="oraimo-bluetooth-speakers">Bluetooth Speakers</a>
+    <a href="oraimo-mifi">MiFi</a>
+    <a href="oraimo-grooming">Grooming</a>
+    <a href="oraimo-lifestyle">Lifestyle</a>
+    <a href="oraimo-home-appliances">Home Appliances</a>
+  </div>
+</nav>
+
 </main>
 
 <footer class="site-footer">
@@ -280,10 +304,10 @@
       </div>
       <div>
         <h3>Shop</h3>
-        <a href="shop?category=powerbanks">Power Banks</a>
-        <a href="shop?category=smartwatches">Smart Watches</a>
-        <a href="shop?category=earbuds">Earbuds</a>
-        <a href="shop?category=chargers">Chargers</a>
+        <a href="oraimo-power-banks">Power Banks</a>
+        <a href="oraimo-smart-watches">Smart Watches</a>
+        <a href="oraimo-earbuds">Earbuds</a>
+        <a href="oraimo-chargers">Chargers</a>
         <a href="shop">All Products</a>
       </div>
       <div>
@@ -376,14 +400,19 @@
 
 <script src="js/icons.min.js?v=9" defer></script>
 <script src="js/config.min.js?v=9" defer></script>
-<script src="js/products-data.min.js?v=9" defer></script>
-<script src="js/app.min.js?v=10" defer></script>
+<script src="js/products-data.min.js?v=10" defer></script>
+<script src="js/app.min.js?v=11" defer></script>
 <script src="js/ads-conversions.min.js?v=9" defer></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function(){
+  // Set on the category pages, which are generated from this file.
+  var pageCategory = document.body.dataset.category || "all";
+  // Old ?category= links go to that category's own page.
+  if(catMeta(qs("category"))){ location.replace(categoryUrl(qs("category"))); return; }
+  function goToCategory(key){ location.href = key==="all" ? "shop" : categoryUrl(key); }
   var state = {
-    category: qs("category") || "all",
+    category: pageCategory,
     filter: qs("filter") || "",
     sort: "popular",
     maxPrice: 10000,
@@ -441,8 +470,7 @@ document.addEventListener("DOMContentLoaded", function(){
   }
 
   document.body.addEventListener("change", function(e){
-    if(e.target.name==="cat"){ state.category = e.target.value; state.page=1; renderMobileBar();
-      applyAndRender(); }
+    if(e.target.name==="cat") goToCategory(e.target.value);
     if(e.target.id==="price-range"){ state.maxPrice = parseInt(e.target.value,10); priceMaxLabel.textContent = fmtKES(state.maxPrice); state.page=1; applyAndRender(); }
     if(e.target.id==="f-popular"){ state.onlyPopular = e.target.checked; state.page=1; applyAndRender(); }
     if(e.target.id==="f-new"){ state.onlyNew = e.target.checked; state.page=1; applyAndRender(); }
@@ -451,14 +479,12 @@ document.addEventListener("DOMContentLoaded", function(){
   });
   document.body.addEventListener("click", function(e){
     var pill = e.target.closest("[data-cat-pill]");
-    if(pill){ state.category = pill.dataset.catPill; state.page=1; renderMobileBar();
-      document.querySelectorAll('input[name="cat"]').forEach(function(r){ r.checked = (r.value===state.category); });
-      applyAndRender(); window.scrollTo({top:0,behavior:"smooth"}); }
+    if(pill) goToCategory(pill.dataset.catPill);
     var pageBtn = e.target.closest("[data-page]");
     if(pageBtn){ state.page = parseInt(pageBtn.dataset.page,10); applyAndRender(); window.scrollTo({top:0,behavior:"smooth"}); }
     if(e.target.id==="clear-filters"){
-      state = {category:"all",filter:"",sort:"popular",maxPrice:10000,onlyPopular:false,onlyNew:false,onlyStock:false,page:1,perPage:12};
-      document.querySelectorAll('input[name="cat"]').forEach(function(r){ r.checked = (r.value==="all"); });
+      state = {category:pageCategory,filter:"",sort:"popular",maxPrice:10000,onlyPopular:false,onlyNew:false,onlyStock:false,page:1,perPage:12};
+      document.querySelectorAll('input[name="cat"]').forEach(function(r){ r.checked = (r.value===pageCategory); });
       document.getElementById("f-popular").checked=false;
       document.getElementById("f-new").checked=false;
       document.getElementById("f-stock").checked=false;
@@ -469,6 +495,8 @@ document.addEventListener("DOMContentLoaded", function(){
   });
 
   applyAndRender();
+  mobileBar.querySelector(".active")?.scrollIntoView({block:"nearest",inline:"center"});
+  if(pageCategory!=="all") return; // category pages carry their own structured data
 
   // Structured data for the catalog itself (ItemList of products), separate
   // from the filter/sort state above — built once from the full catalog so
@@ -506,7 +534,7 @@ document.addEventListener("DOMContentLoaded", function(){
 (function(){
   var path = location.pathname.split("/").pop() || "shop";
   var map = {"home":"home","shop":"shop","about":"about","contact":"contact","faq":"faq"};
-  var key = map[path];
+  var key = map[path] || (document.body.dataset.category && "shop");
   if(key){
     document.querySelectorAll('[data-nav="'+key+'"]').forEach(function(el){ el.classList.add('active'); });
   }

@@ -220,3 +220,11 @@ content is config-driven) to each page. `partials/header.html`,
 `partials/footer.html` and `partials/cart-drawer.html` are kept as the
 reference copies — diff a page against them if you're unsure whether it's
 drifted.
+
+## Category pages
+
+Each category has its own page (`oraimo-earbuds.html` and so on), generated
+from `shop.html`. After changing products, categories or `shop.html`, run
+`node generate-products.js` and `node generate-categories.js` in `js/`.
+`shop.html` and the category pages load the `.min` files, so re-minify any
+JS or CSS you change too.

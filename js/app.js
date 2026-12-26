@@ -77,6 +77,8 @@ function fmtKES(n){
 function byId(id){ return ORAIMO_DATA.products.find(p=>p.id===id); }
 function bySlug(slug){ return ORAIMO_DATA.products.find(p=>p.slug===slug); }
 function catMeta(key){ return ORAIMO_DATA.categories.find(c=>c.key===key); }
+/* Each category has its own page, written by generate-categories.js. */
+function categoryUrl(key){ const c = catMeta(key); return c ? "oraimo-" + c.slug : "shop"; }
 function qs(name){ return new URLSearchParams(location.search).get(name); }
 
 /* Kenyan mobile numbers: 07XXXXXXXX / 01XXXXXXXX, or the same with a

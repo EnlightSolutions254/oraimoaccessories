@@ -45,7 +45,7 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/inter-500.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-700.woff2" crossorigin>
-<link rel="stylesheet" href="css/style.min.css?v=10">
+<link rel="stylesheet" href="css/style.min.css?v=11">
 <link rel="preload" as="image" href="images/hero/home.webp" fetchpriority="high">
 
 
@@ -201,7 +201,7 @@
       <h2>Fast chargers &amp; GaN adapters, up to 20% off</h2>
       <p style="color:rgba(255,255,255,.65);max-width:460px;">Upgrade your charging setup with genuine Oraimo GaN and PowerJet chargers — built for phones, tablets and laptops alike.</p>
     </div>
-    <a href="shop?category=chargers" class="btn btn-accent">Shop chargers</a>
+    <a href="oraimo-chargers" class="btn btn-accent">Shop chargers</a>
   </div>
 </section>
 
@@ -395,10 +395,10 @@
       </div>
       <div>
         <h3>Shop</h3>
-        <a href="shop?category=powerbanks">Power Banks</a>
-        <a href="shop?category=smartwatches">Smart Watches</a>
-        <a href="shop?category=earbuds">Earbuds</a>
-        <a href="shop?category=chargers">Chargers</a>
+        <a href="oraimo-power-banks">Power Banks</a>
+        <a href="oraimo-smart-watches">Smart Watches</a>
+        <a href="oraimo-earbuds">Earbuds</a>
+        <a href="oraimo-chargers">Chargers</a>
         <a href="shop">All Products</a>
       </div>
       <div>
@@ -495,14 +495,14 @@
 
 <script src="js/icons.js?v=8"></script>
 <script src="js/config.js?v=8"></script>
-<script src="js/products-data.js?v=8"></script>
-<script src="js/app.js?v=10"></script>
+<script src="js/products-data.js?v=10"></script>
+<script src="js/app.js?v=11"></script>
 <script src="js/ads-conversions.js?v=1"></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function(){
   var chipsHTML = ORAIMO_DATA.categories.map(function(c){
-    return '<a href="shop?category='+c.key+'" class="chip"><div class="chip-tile '+c.grad+'">'+icon(c.icon)+'</div><span>'+c.name+'</span></a>';
+    return '<a href="'+categoryUrl(c.key)+'" class="chip"><div class="chip-tile '+c.grad+'">'+icon(c.icon)+'</div><span>'+c.name+'</span></a>';
   }).join("");
   document.getElementById("category-chips").innerHTML = chipsHTML;
   var chipClone = document.getElementById("category-chips-clone");

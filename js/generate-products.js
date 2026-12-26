@@ -90,6 +90,9 @@ function truncate(str, max) {
   const cut = str.slice(0, max);
   return cut.slice(0, cut.lastIndexOf(" ")) + "…";
 }
+function categoryUrl(key) {
+  return "oraimo-" + ORAIMO_DATA.categories.find((c) => c.key === key).slug;
+}
 function productUrl(slug) {
   // Clean, extension-less URL — matches the site's existing style
   // (home, shop, about, contact...) rather than /product?slug=X.
@@ -182,7 +185,7 @@ function buildProductPage(p) {
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: ORAIMO_CONFIG.domain + "/home" },
       { "@type": "ListItem", position: 2, name: "Shop", item: ORAIMO_CONFIG.domain + "/shop" },
-      { "@type": "ListItem", position: 3, name: p.categoryName, item: ORAIMO_CONFIG.domain + "/shop?category=" + p.category },
+      { "@type": "ListItem", position: 3, name: p.categoryName, item: ORAIMO_CONFIG.domain + "/" + categoryUrl(p.category) },
       { "@type": "ListItem", position: 4, name: p.name, item: url },
     ],
   };
@@ -196,7 +199,7 @@ function buildProductPage(p) {
   // Breadcrumbs
   html = html.replace(
     '<div class="breadcrumbs" id="pd-breadcrumbs"><a href="home">Home</a> / <a href="shop">Shop</a> / <span>Product</span></div>',
-    `<div class="breadcrumbs" id="pd-breadcrumbs"><a href="home">Home</a> / <a href="shop">Shop</a> / <a href="shop?category=${p.category}">${escapeHtml(p.categoryName)}</a> / <span>${escapeHtml(p.name)}</span></div>`
+    `<div class="breadcrumbs" id="pd-breadcrumbs"><a href="home">Home</a> / <a href="shop">Shop</a> / <a href="${categoryUrl(p.category)}">${escapeHtml(p.categoryName)}</a> / <span>${escapeHtml(p.name)}</span></div>`
   );
 
   // Gallery main image (front view)
@@ -208,7 +211,7 @@ function buildProductPage(p) {
   // Category link
   html = html.replace(
     '<a href="#" class="pd-cat-link" id="pd-cat-link">Category</a>',
-    `<a href="shop?category=${p.category}" class="pd-cat-link" id="pd-cat-link">${escapeHtml(p.categoryName)}</a>`
+    `<a href="${categoryUrl(p.category)}" class="pd-cat-link" id="pd-cat-link">${escapeHtml(p.categoryName)}</a>`
   );
 
   // Title
